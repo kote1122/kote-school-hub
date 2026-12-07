@@ -218,7 +218,7 @@
     }
     .resource-img {
       width: 100%;
-      height: 185px;
+      height: 190px;
       object-fit: cover;
       background: #e2e8f0;
       cursor: pointer;
@@ -403,17 +403,16 @@
     </div>
   </section>
 
-  <!-- 3. მასალები და პროექტები -->
+  <!-- 3. მასალები და პროექტები (მხოლოდ მათემატიკა, ტექნოლოგიები, პროექტები) -->
   <section id="sec-resources" class="section">
     <div class="card">
       <h2>📚 სასწავლო მასალები და მოსწავლეთა პროექტები</h2>
       <div class="filter-bar">
         <input type="text" id="searchInput" placeholder="🔍 ძიება სათაურით ან აღწერით..." oninput="renderResources()" />
         <select id="catFilter" onchange="renderResources()">
-          <option value="all">ყველა კატეგორია</option>
+          <option value="all">ყველა სასწავლო მასალა</option>
           <option value="მათემატიკა">🧮 მათემატიკა</option>
           <option value="ტექნოლოგიები">💻 კომპიუტერული ტექნოლოგიები</option>
-          <option value="რობოტიკა">🤖 რობოტიკა (RoboMind)</option>
           <option value="პროექტები">🚀 მოსწავლეთა პროექტები</option>
         </select>
         <select id="gradeFilter" onchange="renderResources()">
@@ -428,16 +427,16 @@
     </div>
   </section>
 
-  <!-- 4. ფოტოგალერეა -->
+  <!-- 4. ფოტოგალერეა (მხოლოდ 'გალერეა' კატეგორია) -->
   <section id="sec-gallery" class="section">
     <div class="card">
-      <h2>🖼️ სკოლისა და RoboMind-ის ფოტოგალერეა</h2>
+      <h2>🖼️ სკოლის ფოტოგალერეა</h2>
       <p style="color:var(--muted); margin-bottom:14px;">დააჭირეთ ნებისმიერ ფოტოს სრულ ეკრანზე გასადიდებლად.</p>
       <div class="grid-3" id="galleryGrid"></div>
     </div>
   </section>
 
-  <!-- 5. რობოტიკის კლუბის შეხვედრები -->
+  <!-- 5. რობოტიკის კლუბის შეხვედრები (მხოლოდ 'რობოტიკა' კატეგორია) -->
   <section id="sec-robotics" class="section">
     <div class="card">
       <h2>🤖 RoboMind — კლუბის შეხვედრები და ფოტოამბები</h2>
@@ -464,7 +463,7 @@
     <div id="admin-panel" style="display:none;">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <h2 id="formTitle">➕ ახალი მასალის / შეხვედრის / ფოტოს გამოქვეყნება</h2>
+          <h2 id="formTitle">➕ ახალი ჩანაწერის გამოქვეყნება</h2>
           <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">🚪 გასვლა</button>
         </div>
 
@@ -476,12 +475,13 @@
             <input type="text" id="resTitle" placeholder="მაგ: ფართობისა და პერიმეტრის მშენებელი" />
           </div>
           <div class="form-group">
-            <label>კატეგორია</label>
+            <label>კატეგორია (რომელ განყოფილებაში გამოჩნდეს)</label>
             <select id="resCat">
-              <option value="მათემატიკა">🧮 მათემატიკა</option>
-              <option value="ტექნოლოგიები">💻 კომპიუტერული ტექნოლოგიები</option>
-              <option value="რობოტიკა">🤖 რობოტიკა (RoboMind)</option>
-              <option value="პროექტები">🚀 მოსწავლეთა პროექტები</option>
+              <option value="მათემატიკა">🧮 მათემატიკა (მასალები)</option>
+              <option value="ტექნოლოგიები">💻 კომპიუტერული ტექნოლოგიები (მასალები)</option>
+              <option value="პროექტები">🚀 მოსწავლეთა პროექტები (მასალები)</option>
+              <option value="გალერეა">🖼️ ფოტოგალერეა (სასკოლო ფოტოები)</option>
+              <option value="რობოტიკა">🤖 რობოტიკის კლუბი (შეხვედრები)</option>
             </select>
           </div>
           <div class="form-group">
@@ -501,7 +501,7 @@
 
         <div class="form-group">
           <label>აღწერა / ტექსტი *</label>
-          <textarea id="resDesc" rows="4" placeholder="მასალის ან შეხვედრის მოკლე აღწერა..."></textarea>
+          <textarea id="resDesc" rows="4" placeholder="მასალის, ფოტოს ან შეხვედრის აღწერა..."></textarea>
         </div>
 
         <div class="form-group">
@@ -518,7 +518,17 @@
       </div>
 
       <div class="card">
-        <h2>📋 გამოქვეყნებული ჩანაწერების მართვა</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2>📋 გამოქვეყნებული ჩანაწერების მართვა</h2>
+          <select id="adminFilterCat" onchange="renderAdminList()" style="max-width:260px;">
+            <option value="all">ყველა განყოფილება</option>
+            <option value="მათემატიკა">🧮 მათემატიკა</option>
+            <option value="ტექნოლოგიები">💻 ტექნოლოგიები</option>
+            <option value="პროექტები">🚀 პროექტები</option>
+            <option value="გალერეა">🖼️ ფოტოგალერეა</option>
+            <option value="რობოტიკა">🤖 რობოტიკის კლუბი</option>
+          </select>
+        </div>
         <div id="adminList"></div>
       </div>
     </div>
@@ -530,7 +540,7 @@
   <div class="modal-content" onclick="event.stopPropagation()">
     <img id="modalImg" src="" alt="" />
     <h3 id="modalTitle" style="margin-top:12px;"></h3>
-    <p id="modalDesc" style="color:var(--muted); font-size:0.92rem; margin:6px 0 14px;"></p>
+    <p id="modalDesc" style="color:var(--muted); font-size:0.92rem; margin:6px 0 14px; white-space:pre-line;"></p>
     <button class="btn btn-primary btn-sm" onclick="closeModal()">დახურვა</button>
   </div>
 </div>
@@ -859,7 +869,7 @@
     }
   }
 
-  /* Google Sheets მონაცემების ჩატვირთვა */
+  /* Google Sheets მონაცემების ჩატვირთვა და მკაცრი დახარისხება */
   async function loadResources() {
     try {
       const res = await fetch(API_URL);
@@ -886,13 +896,17 @@
     return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\n/g, " ");
   }
 
+  /* 1. სასწავლო მასალები და პროექტები — მხოლოდ მათემატიკა, ტექნოლოგიები, პროექტები */
   function renderResources() {
     const grid = document.getElementById("resourcesGrid");
     const q = (document.getElementById("searchInput").value || "").toLowerCase();
     const cat = document.getElementById("catFilter").value;
     const grade = document.getElementById("gradeFilter").value;
 
+    const studyCategories = ["მათემატიკა", "ტექნოლოგიები", "პროექტები"];
+
     const filtered = state.resources.filter(r => {
+      if (!studyCategories.includes(r.category)) return false;
       const matchQ = (r.title || "").toLowerCase().includes(q) || (r.description || "").toLowerCase().includes(q);
       const matchC = cat === "all" || r.category === cat;
       const matchG = grade === "all" || r.grade === grade;
@@ -900,7 +914,7 @@
     });
 
     if (!filtered.length) {
-      grid.innerHTML = "<p style='color:var(--muted);'>მასალები ჯერ არ არის დამატებული.</p>";
+      grid.innerHTML = "<p style='color:var(--muted);'>ამ კატეგორიაში მასალები ჯერ არ არის დამატებული.</p>";
       return;
     }
 
@@ -919,11 +933,12 @@
     `).join("");
   }
 
+  /* 2. ფოტოგალერეა — მხოლოდ 'გალერეა' კატეგორია */
   function renderGallery() {
     const grid = document.getElementById("galleryGrid");
-    const photos = state.resources.filter(r => r.image);
+    const photos = state.resources.filter(r => r.image && r.category === "გალერეა");
     if (!photos.length) {
-      grid.innerHTML = "<p style='color:var(--muted);'>ფოტოგალერეა ცარიელია.</p>";
+      grid.innerHTML = "<p style='color:var(--muted);'>ფოტოგალერეაში ფოტოები ჯერ არ არის დამატებული.</p>";
       return;
     }
     grid.innerHTML = photos.map(p => `
@@ -931,12 +946,13 @@
         <img src="${p.image}" class="resource-img" alt="${p.title}" onclick="openModal('${p.image}', '${escapeQuotes(p.title)}', '${escapeQuotes(p.description)}')" />
         <div class="resource-body">
           <h3>${p.title}</h3>
-          <span style="font-size:0.84rem; color:var(--muted);">${p.category}</span>
+          <p style="font-size:0.86rem; color:var(--muted); margin-top:4px; white-space:pre-line;">${p.description || ""}</p>
         </div>
       </div>
     `).join("");
   }
 
+  /* 3. რობოტიკის კლუბი — მხოლოდ 'რობოტიკა' კატეგორია */
   function renderRobotics() {
     const grid = document.getElementById("roboticsGrid");
     if (!grid) return;
@@ -1092,7 +1108,7 @@
     document.getElementById("resDesc").value = "";
     document.getElementById("resImageFile").value = "";
     document.getElementById("existingImageUrl").value = "";
-    document.getElementById("formTitle").textContent = "➕ ახალი მასალის / შეხვედრის / ფოტოს გამოქვეყნება";
+    document.getElementById("formTitle").textContent = "➕ ახალი ჩანაწერის გამოქვეყნება";
     document.getElementById("saveBtn").textContent = "💾 გამოქვეყნება";
     document.getElementById("cancelEditBtn").style.display = "none";
   }
@@ -1124,11 +1140,14 @@
 
   function renderAdminList() {
     const list = document.getElementById("adminList");
-    if (!state.resources.length) {
-      list.innerHTML = "<p style='color:var(--muted);'>ჩანაწერები ჯერ არ არის.</p>";
+    const filterCat = document.getElementById("adminFilterCat") ? document.getElementById("adminFilterCat").value : "all";
+    const items = state.resources.filter(r => filterCat === "all" || r.category === filterCat);
+
+    if (!items.length) {
+      list.innerHTML = "<p style='color:var(--muted);'>ჩანაწერები არ მოიძებნა.</p>";
       return;
     }
-    list.innerHTML = state.resources.map(r => `
+    list.innerHTML = items.map(r => `
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
         <div>
           <strong>${r.title}</strong>
