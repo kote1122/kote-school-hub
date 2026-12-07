@@ -260,4 +260,881 @@
       background: #e2e8f0;
       cursor: pointer;
     }
-    .resource-body { padding: 16px; flex: 1
+    .resource-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+
+    /* ფორმები */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); }
+
+    .status-banner {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .status-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+    /* Lightbox */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 780px;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+    }
+    .modal-content img { max-width: 100%; max-height: 70vh; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🏫 გუბის საჯარო სკოლა &amp; 🤖 RoboMind</h1>
+      <p>ინტერაქტიული საგანმანათლებლო პლატფორმა და მინი-თამაშების ჰაბი (I–VIII კლასები)</p>
+    </div>
+    <div class="score-pill">
+      <span>⭐ ქულა: <strong id="totalPoints">0</strong></span>
+      <span>|</span>
+      <span>🏅 ბეიჯი: <strong id="badgeCount">0/4</strong></span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('home')">🏠 მთავარი</button>
+      <button class="tab-btn" onclick="switchTab('games')">🎮 მინი-თამაშები</button>
+      <button class="tab-btn" onclick="switchTab('resources')">📚 მასალები და პროექტები</button>
+      <button class="tab-btn" onclick="switchTab('gallery')">🖼️ ფოტოგალერეა</button>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="switchTab('admin')">🔐 ადმინი</button>
+  </div>
+</nav>
+
+<main>
+  <!-- მთავარი სექცია -->
+  <section id="sec-home" class="section active">
+    <div class="card">
+      <h2>მოგესალმებით გუბის საჯარო სკოლის ციფრულ ჰაბში!</h2>
+      <p style="color: var(--muted); margin-bottom: 14px;">
+        პლატფორმა შექმნილია კომპიუტერული ტექნოლოგიების, მათემატიკისა და რობოტიკის კლუბ <strong>RoboMind</strong>-ის მოსწავლეებისთვის.
+        ითამაშეთ ასაკობრივი მინი-თამაშები, დააგროვეთ ქულები და გაეცანით სასკოლო პროექტებს.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-primary" onclick="switchTab('games')">🚀 თამაშების დაწყება</button>
+        <button class="btn btn-secondary" onclick="switchTab('resources')">📖 სასწავლო მასალები</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🏆 მოსწავლის მიღწევები და სამკერდე ნიშნები</h3>
+      <p style="font-size: 0.88rem; color: var(--muted);">შეასრულეთ დავალებები თამაშებში და გახსენით ოთხივე სამკერდე ნიშანი:</p>
+      <div class="badge-box" id="badgesContainer">
+        <div class="badge" id="badge-math14">🧮 ნორჩი მათემატიკოსი (I–IV)</div>
+        <div class="badge" id="badge-robo">🤖 RoboMind ინჟინერი (V–VI)</div>
+        <div class="badge" id="badge-alg">📐 ალგებრის ოსტატი (VII–VIII)</div>
+        <div class="badge" id="badge-explorer">🌟 ციფრული მკვლევარი (50+ ქულა)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- მინი-თამაშების სექცია -->
+  <section id="sec-games" class="section">
+    <div class="card">
+      <h2>🎮 ასაკობრივი მინი-თამაშები</h2>
+      <div class="game-subtabs">
+        <button class="btn btn-primary btn-sm" onclick="switchGame('g14')">I–IV კლასები: რიცხვების ლაბირინთი</button>
+        <button class="btn btn-secondary btn-sm" onclick="switchGame('g56')">V–VI კლასები: RoboMind კოდირება</button>
+        <button class="btn btn-warning btn-sm" onclick="switchGame('g78')">VII–VIII კლასები: ალგებრა და კოორდინატები</button>
+      </div>
+
+      <!-- I-IV კლასები -->
+      <div id="game-g14" class="game-panel active">
+        <div style="background:#f8fafc; padding:18px; border-radius:12px; border:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <strong>დონე <span id="g14-level">1</span> / 5</strong>
+            <span style="color:var(--primary); font-weight:700;">+10 ქულა სწორ პასუხზე</span>
+          </div>
+          <h3 id="g14-question" style="font-size:1.2rem; margin:12px 0;">იტვირთება...</h3>
+          <div class="option-grid" id="g14-options"></div>
+          <p id="g14-feedback" style="margin-top:12px; font-weight:700;"></p>
+        </div>
+      </div>
+
+      <!-- V-VI კლასები: RoboMind -->
+      <div id="game-g56" class="game-panel">
+        <div class="robo-layout">
+          <div>
+            <div style="margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+              <strong>მისია <span id="robo-mission-num">1</span> / 3</strong>
+              <button class="btn btn-outline btn-sm" onclick="nextRoboMission()">შემდეგი მისია ➔</button>
+            </div>
+            <div class="robo-grid" id="roboGrid"></div>
+            <p style="font-size:0.82rem; color:var(--muted); margin-top:8px;">🤖 რობოტი | 🧱 კედელი | 🏁 მიზანი</p>
+          </div>
+          <div>
+            <h3>ალგორითმის აწყობა</h3>
+            <p style="font-size:0.9rem; color:var(--muted);">დაამატეთ ბრძანებები, რომ რობოტი მივიდეს დროშასთან (🏁):</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+              <button class="btn btn-outline btn-sm" onclick="addRoboCmd('F')">⬆️ წინ (1 ნაბიჯი)</button>
+              <button class="btn btn-outline btn-sm" onclick="addRoboCmd('F3')">🔁 3× წინ ნაბიჯი</button>
+              <button class="btn btn-outline btn-sm" onclick="addRoboCmd('L')">↪️ მარცხნივ</button>
+              <button class="btn btn-outline btn-sm" onclick="addRoboCmd('R')">↩️ მარჯვნივ</button>
+            </div>
+            <div class="cmd-queue" id="roboQueue">ბრძანებების სია ცარიელია...</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-secondary" onclick="runRoboCode()">▶️ გაშვება</button>
+              <button class="btn btn-outline" onclick="clearRoboCode()">🗑️ გასუფთავება</button>
+            </div>
+            <p id="robo-feedback" style="margin-top:10px; font-weight:700;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VII-VIII კლასები -->
+      <div id="game-g78" class="game-panel">
+        <div class="grid-2">
+          <div style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid var(--border);">
+            <h3>⚡ ალგებრის ბლიცი</h3>
+            <p id="alg-question" style="font-size:1.15rem; font-weight:700; margin:12px 0;">2x + 5 = 17, იპოვეთ x:</p>
+            <div style="display:flex; gap:8px;">
+              <input type="number" id="alg-answer" class="form-control" placeholder="პასუხი (x = ?)" />
+              <button class="btn btn-primary" onclick="checkAlgAnswer()">შემოწმება</button>
+            </div>
+            <p id="alg-feedback" style="margin-top:10px; font-weight:700;"></p>
+          </div>
+
+          <div style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid var(--border);">
+            <h3>🎯 იპოვე დამალული კოორდინატი</h3>
+            <p style="font-size:0.9rem;">იპოვეთ რობოტის სიგნალი წერტილზე: <strong id="target-coord" style="color:var(--primary);">(3, 4)</strong></p>
+            <div class="coord-grid" id="coordGrid"></div>
+            <p id="coord-feedback" style="margin-top:8px; font-weight:700;"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- რესურსების სექცია -->
+  <section id="sec-resources" class="section">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <h2>📚 სასწავლო მასალები, პროექტები და სიახლეები</h2>
+        <select id="filterGrade" class="form-control" style="max-width:220px;" onchange="renderResources()">
+          <option value="ALL">ყველა კლასი</option>
+          <option value="I–IV">I–IV კლასები</option>
+          <option value="V–VI">V–VI კლასები</option>
+          <option value="VII–VIII">VII–VIII კლასები</option>
+          <option value="ყველა">საერთო / ღონისძიება</option>
+        </select>
+      </div>
+      <div class="grid-3" id="resourcesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ფოტოგალერეის სექცია -->
+  <section id="sec-gallery" class="section">
+    <div class="card">
+      <h2>🖼️ სკოლისა და RoboMind-ის ფოტოგალერეა</h2>
+      <p style="color:var(--muted); margin-bottom:14px;">დააჭირეთ ნებისმიერ ფოტოს სრულ ეკრანზე გასადიდებლად.</p>
+      <div class="grid-3" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ადმინ-პანელი -->
+  <section id="sec-admin" class="section">
+    <div id="adminLoginBox" class="card" style="max-width:440px; margin:0 auto;">
+      <h2>🔐 ადმინისტრატორის შესვლა</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">მასალებისა და ფოტოების დასამატებლად ან შესაცვლელად შეიყვანეთ PIN კოდი:</p>
+      <div class="form-group">
+        <input type="password" id="adminPinInput" class="form-control" placeholder="შეიყვანეთ PIN (საწყისი: 1234)" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="loginAdmin()">შესვლა პანელში</button>
+    </div>
+
+    <div id="adminDashboard" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2>⚙️ მასალებისა და ფოტოების მართვა</h2>
+          <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">გასვლა</button>
+        </div>
+
+        <div id="syncStatus" class="status-banner status-warn">
+          ⏳ მოწმდება კავშირი Google Sheets-თან...
+        </div>
+
+        <details style="margin-bottom:18px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid var(--border);">
+          <summary style="cursor:pointer; font-weight:700;">🔗 Google Sheets API ბმულის პარამეტრები</summary>
+          <div style="margin-top:10px;">
+            <input type="text" id="apiUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+            <button class="btn btn-secondary btn-sm" style="margin-top:8px;" onclick="saveApiUrl()">ბმულის შენახვა და სინქრონიზაცია</button>
+          </div>
+        </details>
+
+        <h3 id="formModeTitle">➕ ახალი მასალის / ფოტოს დამატება</h3>
+        <input type="hidden" id="editItemId" value="" />
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>სათაური *</label>
+            <input type="text" id="resTitle" class="form-control" placeholder="მაგ: RoboMind-ის გამოფენა ან Scratch გაკვეთილი" />
+          </div>
+          <div class="form-group">
+            <label>კატეგორია</label>
+            <select id="resCategory" class="form-control">
+              <option value="რობოტიკა">🤖 რობოტიკა (RoboMind)</option>
+              <option value="მათემატიკა">🧮 მათემატიკა</option>
+              <option value="პროგრამირება">💻 პროგრამირება / Scratch</option>
+              <option value="ღონისძიება">🏫 სასკოლო ღონისძიება</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>სამიზნე კლასი</label>
+            <select id="resGrade" class="form-control">
+              <option value="ყველა">ყველა კლასი</option>
+              <option value="I–IV">I–IV კლასები</option>
+              <option value="V–VI">V–VI კლასები</option>
+              <option value="VII–VIII">VII–VIII კლასები</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>დამატებითი ბმული (სურვილისამებრ)</label>
+            <input type="url" id="resLink" class="form-control" placeholder="https://scratch.mit.edu/..." />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>აღწერა / ტექსტი *</label>
+          <textarea id="resDesc" class="form-control" rows="3" placeholder="მოკლე აღწერა მოსწავლეებისა და მშობლებისთვის..."></textarea>
+        </div>
+
+        <div class="grid-2" style="background:#f8fafc; padding:14px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>📷 აირჩიეთ ფოტო კომპიუტერიდან / ტელეფონიდან</label>
+            <input type="file" id="resImageFile" accept="image/*" class="form-control" />
+            <small style="color:var(--muted);">ავტომატურად აიტვირთება თქვენს Google Drive-ში</small>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>ან ჩასვით ფოტოს პირდაპირი ბმული (URL)</label>
+            <input type="url" id="resImageUrl" class="form-control" placeholder="https://..." />
+            <label style="margin-top:8px; font-weight:normal; font-size:0.85rem; display:none;" id="clearImageLabel">
+              <input type="checkbox" id="clearImageCheck" /> ფოტოს წაშლა ამ ჩანაწერიდან
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="saveResourceBtn" onclick="submitResourceForm()">💾 გამოქვეყნება</button>
+          <button class="btn btn-outline" id="cancelEditBtn" style="display:none;" onclick="resetAdminForm()">გაუქმება</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📋 გამოქვეყნებული მასალების სია (რედაქტირება / წაშლა)</h3>
+        <div id="adminItemsList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ფოტოს გადიდების მოდალი -->
+<div class="modal" id="photoModal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <img id="modalImg" src="" alt="ფოტო" />
+    <h3 id="modalTitle" style="margin-top:12px;"></h3>
+    <p id="modalDesc" style="color:var(--muted); font-size:0.92rem; margin:6px 0 14px;"></p>
+    <button class="btn btn-primary btn-sm" onclick="closeModal()">დახურვა</button>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbwUOMms5mLR84Od1_rlq4S6kh2JucTsZJrHZePvdOEiRcqYOKb5AyRZs2yovdSjl_rb7g/exec";
+
+  let state = {
+    points: Number(localStorage.getItem("gubi_points") || 0),
+    badges: JSON.parse(localStorage.getItem("gubi_badges") || "{}"),
+    adminPin: sessionStorage.getItem("gubi_admin_pin") || "",
+    apiUrl: localStorage.getItem("gubi_api_url") || DEFAULT_GOOGLE_API_URL,
+    resources: []
+  };
+
+  const FALLBACK_RESOURCES = [
+    {
+      id: "demo-1",
+      title: "RoboMind — სამაშველო დრონის პროტოტიპი",
+      category: "რობოტიკა",
+      grade: "ყველა",
+      description: "გუბის საჯარო სკოლის რობოტიკის კლუბის პროექტი Arduino-სა და ESP32-ის ბაზაზე.",
+      link: "",
+      image: ""
+    },
+    {
+      id: "demo-2",
+      title: "Scratch თამაშების შექმნა V–VI კლასებისთვის",
+      category: "პროგრამირება",
+      grade: "V–VI",
+      description: "ინტერაქტიული ანიმაციებისა და მარტივი თამაშების აწყობა ბლოკური კოდირებით.",
+      link: "https://scratch.mit.edu",
+      image: ""
+    }
+  ];
+
+  // ნავიგაცია
+  function switchTab(tab) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("sec-" + tab).classList.add("active");
+    const btns = document.querySelectorAll(".tab-btn");
+    if (tab === "home") btns[0].classList.add("active");
+    if (tab === "games") btns[1].classList.add("active");
+    if (tab === "resources") btns[2].classList.add("active");
+    if (tab === "gallery") btns[3].classList.add("active");
+  }
+
+  function switchGame(g) {
+    document.querySelectorAll(".game-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("game-" + g).classList.add("active");
+  }
+
+  // ქულები და ბეიჯები
+  function addPoints(pts, badgeKey) {
+    state.points += pts;
+    if (badgeKey) state.badges[badgeKey] = true;
+    if (state.points >= 50) state.badges["explorer"] = true;
+    localStorage.setItem("gubi_points", state.points);
+    localStorage.setItem("gubi_badges", JSON.stringify(state.badges));
+    updateScoreUI();
+  }
+
+  function updateScoreUI() {
+    document.getElementById("totalPoints").textContent = state.points;
+    let count = 0;
+    ["math14", "robo", "alg", "explorer"].forEach(k => {
+      const el = document.getElementById("badge-" + k);
+      if (state.badges[k]) {
+        el.classList.add("unlocked");
+        count++;
+      }
+    });
+    document.getElementById("badgeCount").textContent = count + "/4";
+  }
+
+  // თამაში 1: I–IV კლასები
+  const g14Tasks = [
+    { q: "1) რამდენია 14 + 19?", opts: ["31", "33", "23", "35"], ans: "33" },
+    { q: "2) რამდენი გვერდი აქვს ორ სამკუთხედს ერთად?", opts: ["5", "6", "8", "4"], ans: "6" },
+    { q: "3) რომელი რიცხვი აკლია მიმდევრობას: 5, 10, 15, __, 25?", opts: ["18", "20", "22", "30"], ans: "20" },
+    { q: "4) 48 − 19 = ?", opts: ["29", "31", "27", "39"], ans: "29" },
+    { q: "5) კალათში 24 ვაშლია. თანაბრად გაუნაწილეს 4 ბავშვს. რამდენი შეხვდა თითოს?", opts: ["5", "6", "7", "8"], ans: "6" }
+  ];
+  let g14Index = 0;
+
+  function renderG14() {
+    const t = g14Tasks[g14Index];
+    document.getElementById("g14-level").textContent = g14Index + 1;
+    document.getElementById("g14-question").textContent = t.q;
+    const box = document.getElementById("g14-options");
+    box.innerHTML = "";
+    t.opts.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt;
+      btn.onclick = () => {
+        const fb = document.getElementById("g14-feedback");
+        if (opt === t.ans) {
+          fb.style.color = "var(--success)";
+          fb.textContent = "✅ სწორია! +10 ქულა";
+          addPoints(10, g14Index === 4 ? "math14" : null);
+          g14Index = (g14Index + 1) % g14Tasks.length;
+          setTimeout(() => { fb.textContent = ""; renderG14(); }, 900);
+        } else {
+          fb.style.color = "var(--danger)";
+          fb.textContent = "❌ სცადე კიდევ ერთხელ!";
+        }
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  // თამაში 2: RoboMind (V–VI)
+  const roboMissions = [
+    { start: [4, 0], dir: 0, goal: [1, 0], walls: [[2, 1], [3, 1]] },
+    { start: [4, 0], dir: 1, goal: [1, 3], walls: [[3, 1], [3, 2], [1, 1]] },
+    { start: [4, 4], dir: 0, goal: [0, 1], walls: [[2, 4], [2, 3], [2, 2], [1, 2]] }
+  ];
+  let currentMission = 0;
+  let roboPos = [4, 0];
+  let roboDir = 0;
+  let roboCommands = [];
+
+  function initRobo() {
+    const m = roboMissions[currentMission];
+    roboPos = [...m.start];
+    roboDir = m.dir;
+    document.getElementById("robo-mission-num").textContent = currentMission + 1;
+    drawRoboGrid();
+  }
+
+  function drawRoboGrid() {
+    const m = roboMissions[currentMission];
+    const grid = document.getElementById("roboGrid");
+    grid.innerHTML = "";
+    const arrows = ["🤖⬆️", "🤖➡️", "🤖⬇️", "🤖⬅️"];
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 5; c++) {
+        const cell = document.createElement("div");
+        cell.className = "robo-cell";
+        if (m.walls.some(w => w[0] === r && w[1] === c)) {
+          cell.classList.add("wall");
+          cell.textContent = "🧱";
+        } else if (m.goal[0] === r && m.goal[1] === c) {
+          cell.classList.add("goal");
+          cell.textContent = "🏁";
+        }
+        if (roboPos[0] === r && roboPos[1] === c) {
+          cell.textContent = arrows[roboDir];
+        }
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  function addRoboCmd(cmd) {
+    roboCommands.push(cmd);
+    renderRoboQueue();
+  }
+
+  function renderRoboQueue() {
+    const q = document.getElementById("roboQueue");
+    if (!roboCommands.length) {
+      q.textContent = "ბრძანებების სია ცარიელია...";
+      return;
+    }
+    const labels = { F: "⬆️ წინ", F3: "🔁 3× წინ", L: "↪️ მარცხნივ", R: "↩️ მარჯვნივ" };
+    q.innerHTML = roboCommands.map(c => `<span class="cmd-chip">${labels[c]}</span>`).join("");
+  }
+
+  function clearRoboCode() {
+    roboCommands = [];
+    renderRoboQueue();
+    initRobo();
+    document.getElementById("robo-feedback").textContent = "";
+  }
+
+  function nextRoboMission() {
+    currentMission = (currentMission + 1) % roboMissions.length;
+    clearRoboCode();
+  }
+
+  async function runRoboCode() {
+    const m = roboMissions[currentMission];
+    roboPos = [...m.start];
+    roboDir = m.dir;
+    drawRoboGrid();
+
+    const expanded = [];
+    roboCommands.forEach(c => {
+      if (c === "F3") expanded.push("F", "F", "F");
+      else expanded.push(c);
+    });
+
+    const fb = document.getElementById("robo-feedback");
+    for (let step of expanded) {
+      await new Promise(res => setTimeout(res, 320));
+      if (step === "L") roboDir = (roboDir + 3) % 4;
+      else if (step === "R") roboDir = (roboDir + 1) % 4;
+      else if (step === "F") {
+        let nr = roboPos[0] + (roboDir === 0 ? -1 : roboDir === 2 ? 1 : 0);
+        let nc = roboPos[1] + (roboDir === 1 ? 1 : roboDir === 3 ? -1 : 0);
+        if (nr < 0 || nr > 4 || nc < 0 || nc > 4 || m.walls.some(w => w[0] === nr && w[1] === nc)) {
+          fb.style.color = "var(--danger)";
+          fb.textContent = "💥 დაბრკოლება! შეცვალე ალგორითმი.";
+          return;
+        }
+        roboPos = [nr, nc];
+      }
+      drawRoboGrid();
+    }
+
+    if (roboPos[0] === m.goal[0] && roboPos[1] === m.goal[1]) {
+      fb.style.color = "var(--success)";
+      fb.textContent = "🎉 მისია შესრულებულია! +15 ქულა";
+      addPoints(15, "robo");
+    } else {
+      fb.style.color = "var(--danger)";
+      fb.textContent = "რობოტი ჯერ არ მისულა დროშასთან.";
+    }
+  }
+
+  // თამაში 3: VII–VIII კლასები
+  const algTasks = [
+    { q: "2x + 5 = 17, იპოვეთ x:", a: 6 },
+    { q: "3(x − 2) = 15, იპოვეთ x:", a: 7 },
+    { q: "x² = 81 (დადებითი ფესვი), x = ?", a: 9 },
+    { q: "5x − 8 = 2x + 10, იპოვეთ x:", a: 6 }
+  ];
+  let algIdx = 0;
+
+  function checkAlgAnswer() {
+    const val = Number(document.getElementById("alg-answer").value);
+    const fb = document.getElementById("alg-feedback");
+    if (val === algTasks[algIdx].a) {
+      fb.style.color = "var(--success)";
+      fb.textContent = "✅ სწორია! +15 ქულა";
+      addPoints(15, "alg");
+      algIdx = (algIdx + 1) % algTasks.length;
+      document.getElementById("alg-question").textContent = algTasks[algIdx].q;
+      document.getElementById("alg-answer").value = "";
+    } else {
+      fb.style.color = "var(--danger)";
+      fb.textContent = "❌ არასწორია, სცადეთ ხელახლა.";
+    }
+  }
+
+  let targetXY = [3, 4];
+  function initCoordGame() {
+    targetXY = [Math.floor(Math.random() * 5) + 1, Math.floor(Math.random() * 5) + 1];
+    document.getElementById("target-coord").textContent = `(${targetXY[0]}, ${targetXY[1]})`;
+    const grid = document.getElementById("coordGrid");
+    grid.innerHTML = "";
+    for (let y = 5; y >= 0; y--) {
+      for (let x = 0; x <= 5; x++) {
+        const cell = document.createElement("div");
+        cell.className = "coord-cell";
+        if (x === 0 && y === 0) { cell.classList.add("header"); cell.textContent = "0"; }
+        else if (x === 0) { cell.classList.add("header"); cell.textContent = "y" + y; }
+        else if (y === 0) { cell.classList.add("header"); cell.textContent = "x" + x; }
+        else {
+          cell.onclick = () => {
+            const fb = document.getElementById("coord-feedback");
+            if (x === targetXY[0] && y === targetXY[1]) {
+              cell.classList.add("hit");
+              cell.textContent = "🎯";
+              fb.style.color = "var(--success)";
+              fb.textContent = "🎯 ნაპოვნია! +10 ქულა";
+              addPoints(10, "alg");
+              setTimeout(() => { fb.textContent = ""; initCoordGame(); }, 1000);
+            } else {
+              cell.classList.add("miss");
+              cell.textContent = "×";
+            }
+          };
+        }
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  // Google Sheets-თან სინქრონიზაცია
+  async function loadResources() {
+    const statusEl = document.getElementById("syncStatus");
+    if (!state.apiUrl) {
+      state.resources = [...FALLBACK_RESOURCES];
+      statusEl.className = "status-banner status-warn";
+      statusEl.textContent = "⚠️ Google Sheets ბმული არ არის მითითებული — ნაჩვენებია საცდელი მონაცემები.";
+      renderAllViews();
+      return;
+    }
+
+    try {
+      const res = await fetch(state.apiUrl);
+      const data = await res.json();
+      state.resources = Array.isArray(data) ? data.reverse() : [];
+      statusEl.className = "status-banner status-ok";
+      statusEl.textContent = "✅ დაკავშირებულია Google Sheets-თან (" + state.resources.length + " ჩანაწერი)";
+      renderAllViews();
+    } catch (err) {
+      statusEl.className = "status-banner status-warn";
+      statusEl.textContent = "❌ ვერ მოხერხდა Google Sheets-თან დაკავშირება. შეამოწმეთ Web app URL.";
+      state.resources = [...FALLBACK_RESOURCES];
+      renderAllViews();
+    }
+  }
+
+  function renderAllViews() {
+    renderResources();
+    renderGallery();
+    renderAdminList();
+  }
+
+  function renderResources() {
+    const filter = document.getElementById("filterGrade").value;
+    const grid = document.getElementById("resourcesGrid");
+    const items = state.resources.filter(r => filter === "ALL" || r.grade === filter);
+
+    if (!items.length) {
+      grid.innerHTML = "<p style='color:var(--muted);'>ამ კატეგორიაში მასალა ჯერ არ არის დამატებული.</p>";
+      return;
+    }
+
+    grid.innerHTML = items.map(r => `
+      <div class="resource-card">
+        ${r.image ? `<img src="${r.image}" class="resource-img" alt="${r.title}" onclick="openModal('${r.image}', '${escapeQuotes(r.title)}', '${escapeQuotes(r.description)}')" />` : ""}
+        <div class="resource-body">
+          <div>
+            <span class="tag">${r.category} • ${r.grade}</span>
+            <h3>${r.title}</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin-top:6px;">${r.description}</p>
+          </div>
+          ${r.link ? `<a href="${r.link}" target="_blank" class="btn btn-outline btn-sm" style="margin-top:12px;">🔗 გახსნა</a>` : ""}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderGallery() {
+    const grid = document.getElementById("galleryGrid");
+    const photos = state.resources.filter(r => r.image && r.image.trim() !== "");
+    if (!photos.length) {
+      grid.innerHTML = "<p style='color:var(--muted);'>ფოტოგალერეა ჯერ ცარიელია. ატვირთეთ ფოტოები ადმინ-პანელიდან.</p>";
+      return;
+    }
+    grid.innerHTML = photos.map(p => `
+      <div class="resource-card">
+        <img src="${p.image}" class="resource-img" alt="${p.title}" onclick="openModal('${p.image}', '${escapeQuotes(p.title)}', '${escapeQuotes(p.description)}')" />
+        <div class="resource-body">
+          <h3>${p.title}</h3>
+          <p style="font-size:0.86rem; color:var(--muted);">${p.description}</p>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // ადმინ-პანელი
+  function loginAdmin() {
+    const pin = document.getElementById("adminPinInput").value.trim();
+    if (!pin) return alert("შეიყვანეთ PIN კოდი!");
+    state.adminPin = pin;
+    sessionStorage.setItem("gubi_admin_pin", pin);
+    document.getElementById("adminLoginBox").style.display = "none";
+    document.getElementById("adminDashboard").style.display = "block";
+    document.getElementById("apiUrlInput").value = state.apiUrl;
+    renderAdminList();
+  }
+
+  function logoutAdmin() {
+    state.adminPin = "";
+    sessionStorage.removeItem("gubi_admin_pin");
+    document.getElementById("adminLoginBox").style.display = "block";
+    document.getElementById("adminDashboard").style.display = "none";
+  }
+
+  function saveApiUrl() {
+    const url = document.getElementById("apiUrlInput").value.trim();
+    state.apiUrl = url;
+    localStorage.setItem("gubi_api_url", url);
+    loadResources();
+  }
+
+  // სურათის ავტომატური შეკუმშვა ატვირთვამდე
+  function compressImage(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const MAX_W = 1200;
+          let w = img.width, h = img.height;
+          if (w > MAX_W) { h = Math.round(h * (MAX_W / w)); w = MAX_W; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.8));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function submitResourceForm() {
+    if (!state.apiUrl) return alert("ჯერ მიუთითეთ Google Sheets API ბმული!");
+    const editId = document.getElementById("editItemId").value;
+    const title = document.getElementById("resTitle").value.trim();
+    const category = document.getElementById("resCategory").value;
+    const grade = document.getElementById("resGrade").value;
+    const description = document.getElementById("resDesc").value.trim();
+    const link = document.getElementById("resLink").value.trim();
+    const imageUrl = document.getElementById("resImageUrl").value.trim();
+    const fileInput = document.getElementById("resImageFile");
+    const clearImage = document.getElementById("clearImageCheck").checked;
+
+    if (!title || !description) return alert("გთხოვთ შეავსოთ სათაური და აღწერა!");
+
+    const btn = document.getElementById("saveResourceBtn");
+    btn.disabled = true;
+    btn.textContent = "⏳ იტვირთება...";
+
+    let imageBase64 = "";
+    if (fileInput.files && fileInput.files[0]) {
+      imageBase64 = await compressImage(fileInput.files[0]);
+    }
+
+    try {
+      const res = await fetch(state.apiUrl, {
+        method: "POST",
+        body: JSON.stringify({
+          action: editId ? "edit" : "add",
+          id: editId,
+          pin: state.adminPin,
+          title,
+          category,
+          grade,
+          description,
+          link,
+          imageUrl,
+          imageBase64,
+          clearImage
+        })
+      });
+      const result = await res.json();
+      if (result.status === "success") {
+        alert(editId ? "✅ ჩანაწერი განახლდა!" : "✅ მასალა წარმატებით გამოქვეყნდა!");
+        resetAdminForm();
+        await loadResources();
+      } else {
+        alert("❌ შეცდომა: " + result.message);
+      }
+    } catch (e) {
+      alert("❌ კავშირის შეცდომა Google Sheets-თან.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = editId ? "💾 ცვლილებების შენახვა" : "💾 გამოქვეყნება";
+    }
+  }
+
+  function startEditItem(id) {
+    const item = state.resources.find(r => String(r.id) === String(id));
+    if (!item) return;
+    document.getElementById("editItemId").value = item.id;
+    document.getElementById("resTitle").value = item.title;
+    document.getElementById("resCategory").value = item.category;
+    document.getElementById("resGrade").value = item.grade;
+    document.getElementById("resDesc").value = item.description;
+    document.getElementById("resLink").value = item.link || "";
+    document.getElementById("resImageUrl").value = item.image || "";
+    document.getElementById("resImageFile").value = "";
+    document.getElementById("clearImageCheck").checked = false;
+    document.getElementById("clearImageLabel").style.display = item.image ? "block" : "none";
+
+    document.getElementById("formModeTitle").textContent = "✏️ ჩანაწერის რედაქტირება";
+    document.getElementById("saveResourceBtn").textContent = "💾 ცვლილებების შენახვა";
+    document.getElementById("cancelEditBtn").style.display = "inline-flex";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetAdminForm() {
+    document.getElementById("editItemId").value = "";
+    document.getElementById("resTitle").value = "";
+    document.getElementById("resDesc").value = "";
+    document.getElementById("resLink").value = "";
+    document.getElementById("resImageUrl").value = "";
+    document.getElementById("resImageFile").value = "";
+    document.getElementById("clearImageCheck").checked = false;
+    document.getElementById("clearImageLabel").style.display = "none";
+
+    document.getElementById("formModeTitle").textContent = "➕ ახალი მასალის / ფოტოს დამატება";
+    document.getElementById("saveResourceBtn").textContent = "💾 გამოქვეყნება";
+    document.getElementById("cancelEditBtn").style.display = "none";
+  }
+
+  async function deleteItem(id) {
+    if (!confirm("ნამდვილად გსურთ ამ ჩანაწერის წაშლა?")) return;
+    try {
+      const res = await fetch(state.apiUrl, {
+        method: "POST",
+        body: JSON.stringify({ action: "delete", id, pin: state.adminPin })
+      });
+      const result = await res.json();
+      if (result.status === "success") {
+        await loadResources();
+      } else {
+        alert("შეცდომა: " + result.message);
+      }
+    } catch (e) {
+      alert("წაშლის შეცდომა.");
+    }
+  }
+
+  function renderAdminList() {
+    const box = document.getElementById("adminItemsList");
+    if (!state.resources.length) {
+      box.innerHTML = "<p style='color:var(--muted);'>სია ცარიელია.</p>";
+      return;
+    }
+    box.innerHTML = state.resources.map(r => `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+        <div>
+          <strong>${r.title}</strong> <span class="tag">${r.category} • ${r.grade}</span>
+          <div style="font-size:0.84rem; color:var(--muted);">${r.image ? "🖼️ ფოტო მიბმულია" : "📝 მხოლოდ ტექსტი"}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-warning btn-sm" onclick="startEditItem('${r.id}')">✏️ რედაქტირება</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteItem('${r.id}')">🗑️ წაშლა</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // მოდალი
+  function openModal(src, title, desc) {
+    document.getElementById("modalImg").src = src;
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalDesc").textContent = desc;
+    document.getElementById("photoModal").classList.add("open");
+  }
+  function closeModal() { document.getElementById("photoModal").classList.remove("open"); }
+  function escapeQuotes(str) { return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
+
+  // ინიციალიზაცია
+  updateScoreUI();
+  renderG14();
+  initRobo();
+  initCoordGame();
+  if (state.adminPin) {
+    document.getElementById("adminLoginBox").style.display = "none";
+    document.getElementById("adminDashboard").style.display = "block";
+    document.getElementById("apiUrlInput").value = state.apiUrl;
+  }
+  loadResources();
+</script>
+</body>
+</html>
