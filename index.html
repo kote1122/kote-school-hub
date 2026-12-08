@@ -16,6 +16,8 @@
       --accent: #0ea5e9;
       --robotics: #7c3aed;
       --robotics-light: #ede9fe;
+      --puzzle: #d97706;
+      --puzzle-light: #fef3c7;
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
@@ -223,6 +225,16 @@
       transform: translateY(-1px);
     }
 
+    .btn-puzzle {
+      background: var(--puzzle);
+      color: #fff;
+    }
+
+    .btn-puzzle:hover {
+      background: #b45309;
+      transform: translateY(-1px);
+    }
+
     .btn-outline {
       background: #fff;
       color: var(--primary);
@@ -245,6 +257,12 @@
       border-radius: 16px;
       padding: 16px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .mini-stat:hover {
+      transform: translateY(-2px);
     }
 
     .mini-stat .icon {
@@ -300,6 +318,12 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+    }
+
+    .filter-chip.puzzle-chip.active, .filter-chip.puzzle-chip:hover {
+      background: var(--puzzle);
+      border-color: var(--puzzle);
+      color: #fff;
     }
 
     /* Cards Grid */
@@ -361,6 +385,11 @@
       color: var(--robotics);
     }
 
+    .tag.puzzle {
+      background: var(--puzzle-light);
+      color: #b45309;
+    }
+
     .grade-pill {
       font-size: 0.75rem;
       font-weight: 600;
@@ -383,6 +412,42 @@
       white-space: pre-line;
       flex: 1;
       margin-bottom: 14px;
+    }
+
+    /* Puzzle Solution Box */
+    .solution-toggle-btn {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #fcd34d;
+      background: #fffbeb;
+      color: #b45309;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 6px;
+    }
+
+    .solution-toggle-btn:hover {
+      background: #fef3c7;
+    }
+
+    .solution-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #065f46;
+      white-space: pre-line;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .solution-box.open {
+      display: block;
     }
 
     /* Robotics Dedicated Section */
@@ -408,6 +473,32 @@
     .robotics-banner p {
       opacity: 0.92;
       max-width: 680px;
+      font-size: 0.95rem;
+    }
+
+    /* Puzzle Banner */
+    .puzzle-banner {
+      background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .puzzle-banner h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .puzzle-banner p {
+      opacity: 0.95;
+      max-width: 720px;
       font-size: 0.95rem;
     }
 
@@ -613,6 +704,7 @@
       <nav class="nav-links">
         <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠 მთავარი</button>
         <button class="nav-btn" data-tab="resources" onclick="switchTab('resources')">📚 მასალები და პროექტები</button>
+        <button class="nav-btn" data-tab="puzzles" onclick="switchTab('puzzles')">🧩 კვირის ამოცანა</button>
         <button class="nav-btn" data-tab="robotics" onclick="switchTab('robotics')">🤖 რობოტიკის კლუბი</button>
         <button class="nav-btn" data-tab="gallery" onclick="switchTab('gallery')">🖼️ ფოტოგალერეა</button>
         <button class="nav-btn" data-tab="games" onclick="switchTab('games')">🎮 მინი-თამაშები</button>
@@ -633,31 +725,32 @@
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" onclick="switchTab('resources')">📚 სასწავლო მასალები</button>
+            <button class="btn btn-puzzle" onclick="switchTab('puzzles')">🧩 კვირის ამოცანა</button>
             <button class="btn btn-robotics" onclick="switchTab('robotics')">🤖 RoboMind შეხვედრები</button>
             <button class="btn btn-outline" onclick="switchTab('games')">🎮 ითამაშე და ისწავლე</button>
           </div>
         </div>
 
         <div class="hero-cards">
-          <div class="mini-stat">
+          <div class="mini-stat" onclick="switchTab('resources')">
             <div class="icon">🧮</div>
             <h4>მათემატიკა</h4>
-            <p>ვიზუალური ამოცანები და ლოგიკური სავარჯიშოები</p>
+            <p>ვიზუალური ამოცანები და სასწავლო მასალები</p>
           </div>
-          <div class="mini-stat">
-            <div class="icon">💻</div>
-            <h4>ტექნოლოგიები</h4>
-            <p>Scratch, MakeCode და ციფრული პროექტები</p>
+          <div class="mini-stat" onclick="switchTab('puzzles')">
+            <div class="icon">🧩</div>
+            <h4>კვირის ამოცანა</h4>
+            <p>საოლიმპიადო და ლოგიკური თავსატეხები (III–VIII კლ.)</p>
           </div>
-          <div class="mini-stat">
+          <div class="mini-stat" onclick="switchTab('robotics')">
             <div class="icon">🤖</div>
             <h4>RoboMind კლუბი</h4>
             <p>Arduino, ESP32, სენსორები და 3D მოდელირება</p>
           </div>
-          <div class="mini-stat">
-            <div class="icon">🖼️</div>
-            <h4>სასკოლო ცხოვრება</h4>
-            <p>გამოფენები, კონკურსები და ფოტოარქივი</p>
+          <div class="mini-stat" onclick="switchTab('games')">
+            <div class="icon">💻</div>
+            <h4>ტექნოლოგიები და თამაშები</h4>
+            <p>Scratch, MakeCode და ინტერაქტიული ტრენაჟორები</p>
           </div>
         </div>
       </div>
@@ -683,13 +776,36 @@
       <div id="resources-grid" class="cards-grid"></div>
     </section>
 
+    <!-- 2.5 კვირის ლოგიკური ამოცანა (ახალი რუბრიკა) -->
+    <section id="sec-puzzles" class="section">
+      <div class="puzzle-banner">
+        <div>
+          <h3>🧩 კვირის ლოგიკური ამოცანა (III–VIII კლასები)</h3>
+          <p>
+            ყოველ კვირას ახალი საოლიმპიადო და ლოგიკური თავსატეხი! სცადე დამოუკიდებლად ამოხსნა, შემდეგ კი შეამოწმე სწორი პასუხი ან დაელოდე მომდევნო კვირის გარჩევას.
+          </p>
+        </div>
+      </div>
+
+      <div class="sec-header">
+        <h3>🎯 აირჩიე საფეხური</h3>
+        <div class="filter-bar">
+          <button class="filter-chip puzzle-chip active" onclick="filterPuzzles('all', this)">ყველა კლასი</button>
+          <button class="filter-chip puzzle-chip" onclick="filterPuzzles('III–IV კლასები', this)">III–IV კლასები</button>
+          <button class="filter-chip puzzle-chip" onclick="filterPuzzles('V–VI კლასები', this)">V–VI კლასები</button>
+          <button class="filter-chip puzzle-chip" onclick="filterPuzzles('VII–VIII კლასები', this)">VII–VIII კლასები</button>
+        </div>
+      </div>
+      <div id="puzzles-grid" class="cards-grid"></div>
+    </section>
+
     <!-- 3. რობოტიკის კლუბი RoboMind -->
     <section id="sec-robotics" class="section">
       <div class="robotics-banner">
         <div>
           <h3>🤖 რობოტიკის კლუბი — RoboMind</h3>
           <p>
-            კლუბის შეხვედრების დღიური
+            კლუბის შეხვედრების დღიური, პრაქტიკული სქემები და მოსწავლეთა საინჟინრო მიღწევები
           </p>
         </div>
       </div>
@@ -748,7 +864,7 @@
       <!-- Game 3: Algebra -->
       <div id="game-algebra" class="game-box" style="display:none;">
         <h4>📐 ალგებრული გამოწვევა (VII–VIII კლასები)</h4>
-        <p style="color:var(--muted); margin-bottom:14px;">იპოვე უცნობი $x$-ის მნიშვნელობა:</p>
+        <p style="color:var(--muted); margin-bottom:14px;">იპოვე უცნობი x-ის მნიშვნელობა:</p>
         <div style="font-size:1.6rem; font-weight:800; margin:16px 0;" id="alg-question">3x + 5 = 20</div>
         <div style="display:flex; gap:10px; max-width:340px;">
           <input type="number" id="alg-answer" class="form-control" placeholder="x = ?" />
@@ -775,14 +891,15 @@
 
           <div class="form-group">
             <label>სათაური *</label>
-            <input type="text" id="post-title" class="form-control" placeholder="მაგ: რატომ აშენებენ ფუტკრები ექვსკუთხა ფიჭას?" />
+            <input type="text" id="post-title" class="form-control" placeholder="მაგ: კვირის ამოცანა #1 — მაგიური კვადრატი" />
           </div>
 
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
             <div class="form-group">
               <label>კატეგორია (საქაღალდე) *</label>
-              <select id="post-category" class="form-control">
+              <select id="post-category" class="form-control" onchange="toggleSolutionField()">
                 <option value="მათემატიკა">🧮 მათემატიკა (მასალები)</option>
+                <option value="კვირის ამოცანა">🧩 კვირის ამოცანა (ლოგიკური თავსატეხი)</option>
                 <option value="ტექნოლოგიები">💻 ტექნოლოგიები (მასალები)</option>
                 <option value="პროექტები">🚀 პროექტები (მასალები)</option>
                 <option value="რობოტიკა">🤖 რობოტიკის კლუბი (შეხვედრები)</option>
@@ -795,6 +912,7 @@
               <select id="post-grade" class="form-control">
                 <option value="ყველა კლასი">ყველა კლასი (I–VIII)</option>
                 <option value="I–IV კლასები">I–IV კლასები</option>
+                <option value="III–IV კლასები">III–IV კლასები</option>
                 <option value="V–VI კლასები">V–VI კლასები</option>
                 <option value="VII–VIII კლასები">VII–VIII კლასები</option>
               </select>
@@ -802,8 +920,14 @@
           </div>
 
           <div class="form-group">
-            <label>აღწერა / ტექსტი *</label>
-            <textarea id="post-desc" rows="5" class="form-control" placeholder="ჩაწერეთ სასწავლო ტექსტი, ამოცანა ან კლუბის შეხვედრის აღწერა..."></textarea>
+            <label>აღწერა / ამოცანის პირობა *</label>
+            <textarea id="post-desc" rows="5" class="form-control" placeholder="ჩაწერეთ სასწავლო ტექსტი, ამოცანის პირობა ან კლუბის შეხვედრის აღწერა..."></textarea>
+          </div>
+
+          <!-- სპეციალური ველი კვირის ამოცანის პასუხისთვის -->
+          <div id="solution-field-group" class="form-group" style="display:none; background:#fffbeb; padding:14px; border-radius:12px; border:1px solid #fde68a;">
+            <label style="color:#b45309;">💡 სწორი პასუხი / ამოხსნის გზა (არასავალდებულო — შეგიძლიათ დაამატოთ მოგვიანებით რედაქტირებით)</label>
+            <textarea id="post-solution" rows="3" class="form-control" placeholder="ჩაწერეთ სწორი პასუხი და მოკლე განმარტება (მოსწავლეები იხილავენ ღილაკზე დაჭერისას)..."></textarea>
           </div>
 
           <div class="form-group">
@@ -852,6 +976,9 @@
     let allPosts = [];
     let currentPin = "";
     let currentResourceFilter = "all";
+    let currentPuzzleFilter = "all";
+
+    const SOLUTION_MARKER = "\n\n---ამოხსნა---\n";
 
     // ნავიგაცია
     function switchTab(tabId) {
@@ -873,9 +1000,23 @@
       document.getElementById('lightbox').classList.remove('open');
     }
 
+    // ამოხსნის ველის ჩვენება/დამალვა ადმინ-ფორმაში
+    function toggleSolutionField() {
+      const cat = document.getElementById('post-category').value;
+      const box = document.getElementById('solution-field-group');
+      box.style.display = (cat === 'კვირის ამოცანა') ? 'block' : 'none';
+    }
+
+    // ამოხსნის გახსნა/დახურვა ბარათზე
+    function toggleCardSolution(btn) {
+      const solBox = btn.nextElementSibling;
+      const isOpen = solBox.classList.toggle('open');
+      btn.textContent = isOpen ? '🙈 ამოხსნის დამალვა' : '💡 ამოხსნის ნახვა';
+    }
+
     // მონაცემების წამოღება Google Sheets-იდან
     async function loadPosts() {
-      const containers = ['home-latest-grid', 'resources-grid', 'robotics-grid', 'gallery-grid'];
+      const containers = ['home-latest-grid', 'resources-grid', 'puzzles-grid', 'robotics-grid', 'gallery-grid'];
       containers.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = '<div class="empty-state">⏳ იტვირთება ბაზიდან...</div>';
@@ -898,6 +1039,7 @@
     // კატეგორიის ნორმალიზება მკაცრი ფილტრაციისთვის
     function normalizeCat(raw) {
       const c = String(raw || "").trim();
+      if (c.includes("კვირის ამოცანა") || c.includes("ამოცანა")) return "კვირის ამოცანა";
       if (c.includes("რობოტიკა") || c.toLowerCase().includes("robomind")) return "რობოტიკა";
       if (c.includes("გალერეა")) return "გალერეა";
       if (c.includes("მათემატიკა")) return "მათემატიკა";
@@ -906,14 +1048,42 @@
       return "მათემატიკა";
     }
 
+    // აღწერისა და ამოხსნის გამიჯვნა
+    function parseDescriptionAndSolution(rawDesc) {
+      const text = String(rawDesc || "");
+      if (text.includes(SOLUTION_MARKER)) {
+        const parts = text.split(SOLUTION_MARKER);
+        return { mainDesc: parts[0], solution: parts[1] || "" };
+      }
+      return { mainDesc: text, solution: "" };
+    }
+
     function createCardHTML(post) {
       const cat = normalizeCat(post.category);
       const isRobo = cat === "რობოტიკა";
+      const isPuzzle = cat === "კვირის ამოცანა";
+      const tagClass = isRobo ? 'robotics' : (isPuzzle ? 'puzzle' : '');
+
+      const { mainDesc, solution } = parseDescriptionAndSolution(post.description);
+
       const imgHtml = post.imageUrl
         ? `<img src="${post.imageUrl}" class="card-img" alt="${post.title}" onclick="openLightbox('${post.imageUrl}')" loading="lazy" />`
         : "";
+
+      let solutionHtml = "";
+      if (isPuzzle) {
+        if (solution.trim()) {
+          solutionHtml = `
+            <button type="button" class="solution-toggle-btn" onclick="toggleCardSolution(this)">💡 ამოხსნის ნახვა</button>
+            <div class="solution-box"><strong>✅ ამოხსნა:</strong>\n${solution}</div>
+          `;
+        } else {
+          solutionHtml = `<div style="font-size:0.8rem; color:#b45309; background:#fffbeb; padding:7px 10px; border-radius:8px; margin-top:6px; text-align:center;">⏳ სწორი პასუხი მალე გამოქვეყნდება!</div>`;
+        }
+      }
+
       const linkHtml = post.link
-        ? `<a href="${post.link}" target="_blank" class="btn btn-outline" style="margin-top:auto; justify-content:center;">🔗 მასალის გახსნა</a>`
+        ? `<a href="${post.link}" target="_blank" class="btn btn-outline" style="margin-top:10px; justify-content:center;">🔗 მასალის გახსნა</a>`
         : "";
 
       return `
@@ -921,11 +1091,12 @@
           ${imgHtml}
           <div class="card-body">
             <div class="card-meta">
-              <span class="tag ${isRobo ? 'robotics' : ''}">${cat}</span>
+              <span class="tag ${tagClass}">${cat}</span>
               <span class="grade-pill">${post.grade || 'ყველა კლასი'}</span>
             </div>
             <h4>${post.title || 'უსათაურო'}</h4>
-            <p>${post.description || ''}</p>
+            <p>${mainDesc}</p>
+            ${solutionHtml}
             ${linkHtml}
           </div>
         </article>
@@ -933,16 +1104,10 @@
     }
 
     function renderAllSections() {
-      // 1. მკაცრი დახარისხება
-      const resourcePosts = allPosts.filter(p => {
-        const c = normalizeCat(p.category);
-        return c === "მათემატიკა" || c === "ტექნოლოგიები" || c === "პროექტები";
-      });
-
       const roboticsPosts = allPosts.filter(p => normalizeCat(p.category) === "რობოტიკა");
       const galleryPosts = allPosts.filter(p => normalizeCat(p.category) === "გალერეა");
 
-      // მთავარი გვერდი (ბოლო 3 მასალა ან რობოტიკის პოსტი)
+      // მთავარი გვერდი (ბოლო 3 მასალა, გალერეის გარდა)
       const latestGrid = document.getElementById('home-latest-grid');
       const nonGallery = allPosts.filter(p => normalizeCat(p.category) !== "გალერეა").slice(0, 3);
       latestGrid.innerHTML = nonGallery.length
@@ -952,13 +1117,16 @@
       // მასალები და პროექტები
       renderResourcesGrid();
 
-      // რობოტიკის კლუბი (მხოლოდ რობოტიკა!)
+      // კვირის ამოცანა
+      renderPuzzlesGrid();
+
+      // რობოტიკის კლუბი (მხოლოდ რობოტიკა)
       const roboGrid = document.getElementById('robotics-grid');
       roboGrid.innerHTML = roboticsPosts.length
         ? roboticsPosts.map(createCardHTML).join('')
         : '<div class="empty-state">🤖 რობოტიკის კლუბის შეხვედრები მალე დაემატება!</div>';
 
-      // ფოტოგალერეა (მხოლოდ გალერეა!)
+      // ფოტოგალერეა (მხოლოდ გალერეა)
       const galGrid = document.getElementById('gallery-grid');
       galGrid.innerHTML = galleryPosts.length
         ? galleryPosts.map(p => `
@@ -978,7 +1146,7 @@
 
     function filterResources(cat, btnEl) {
       currentResourceFilter = cat;
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('#sec-resources .filter-chip').forEach(c => c.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       renderResourcesGrid();
     }
@@ -995,6 +1163,27 @@
       grid.innerHTML = filtered.length
         ? filtered.map(createCardHTML).join('')
         : '<div class="empty-state">ამ კატეგორიაში მასალა ჯერ არ არის.</div>';
+    }
+
+    function filterPuzzles(gradeFilter, btnEl) {
+      currentPuzzleFilter = gradeFilter;
+      document.querySelectorAll('#sec-puzzles .filter-chip').forEach(c => c.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderPuzzlesGrid();
+    }
+
+    function renderPuzzlesGrid() {
+      const grid = document.getElementById('puzzles-grid');
+      if (!grid) return;
+      const filtered = allPosts.filter(p => {
+        if (normalizeCat(p.category) !== "კვირის ამოცანა") return false;
+        if (currentPuzzleFilter === "all") return true;
+        return String(p.grade || "").includes(currentPuzzleFilter.split(' ')[0]);
+      });
+
+      grid.innerHTML = filtered.length
+        ? filtered.map(createCardHTML).join('')
+        : '<div class="empty-state">🧩 ამ კატეგორიაში კვირის ამოცანა მალე დაემატება!</div>';
     }
 
     // ადმინ-პანელი
@@ -1043,7 +1232,8 @@
       const title = document.getElementById('post-title').value.trim();
       const category = document.getElementById('post-category').value;
       const grade = document.getElementById('post-grade').value;
-      const description = document.getElementById('post-desc').value.trim();
+      let description = document.getElementById('post-desc').value.trim();
+      const solution = document.getElementById('post-solution').value.trim();
       const link = document.getElementById('post-link').value.trim();
       const imageUrl = document.getElementById('post-img-url').value.trim();
       const fileInput = document.getElementById('post-file');
@@ -1053,6 +1243,11 @@
         statusEl.style.color = 'var(--danger)';
         statusEl.textContent = '⚠️ გთხოვთ შეავსოთ სათაური და აღწერა!';
         return;
+      }
+
+      // თუ კვირის ამოცანაა და ამოხსნაც წერია, გავაერთიანოთ სპეციალური გამყოფით
+      if (category === 'კვირის ამოცანა' && solution) {
+        description = description + SOLUTION_MARKER + solution;
       }
 
       statusEl.style.color = 'var(--primary)';
@@ -1129,11 +1324,17 @@
       const post = allPosts.find(p => String(p.id) === String(id));
       if (!post) return;
 
+      const cat = normalizeCat(post.category);
+      const { mainDesc, solution } = parseDescriptionAndSolution(post.description);
+
       document.getElementById('edit-id').value = post.id;
       document.getElementById('post-title').value = post.title || '';
-      document.getElementById('post-category').value = normalizeCat(post.category);
+      document.getElementById('post-category').value = cat;
+      toggleSolutionField();
+
       document.getElementById('post-grade').value = post.grade || 'ყველა კლასი';
-      document.getElementById('post-desc').value = post.description || '';
+      document.getElementById('post-desc').value = mainDesc;
+      document.getElementById('post-solution').value = solution;
       document.getElementById('post-link').value = post.link || '';
       document.getElementById('post-img-url').value = post.imageUrl || '';
 
@@ -1147,9 +1348,11 @@
       document.getElementById('edit-id').value = '';
       document.getElementById('post-title').value = '';
       document.getElementById('post-desc').value = '';
+      document.getElementById('post-solution').value = '';
       document.getElementById('post-link').value = '';
       document.getElementById('post-img-url').value = '';
       document.getElementById('post-file').value = '';
+      toggleSolutionField();
 
       document.getElementById('form-mode-title').textContent = '➕ ახალი მასალის / შეხვედრის გამოქვეყნება';
       document.getElementById('submit-post-btn').textContent = '💾 გამოქვეყნება';
